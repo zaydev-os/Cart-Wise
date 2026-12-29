@@ -1,6 +1,6 @@
 {
   "name": "cartwise",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "CartWise — Obsidian Household Budget & Unit-Price Comparator Plugin",
   "main": "main.js",
   "scripts": {

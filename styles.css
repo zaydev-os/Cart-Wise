@@ -45,139 +45,154 @@
   --cw-border: var(--background-modifier-border, rgba(0, 0, 0, 0.1));
 }
 
-/* Topbar */
-.cw-topbar {
+/* Compact Top Navigation Bar (replaces duplicate header & bottom bar) */
+.cw-topnav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
+  gap: 8px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--cw-border);
   background: var(--cw-surface);
   flex-shrink: 0;
 }
 
-.cw-brand {
-  display: flex;
+.cw-tabs {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--cw-bg);
+  border: 1px solid var(--cw-border);
+}
+
+.cw-root button.cw-tab-btn {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 16px;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  height: auto;
+  padding: 6px 6px;
+  border: none !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: var(--cw-muted) !important;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none !important;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
-.cw-brand-icon svg {
-  width: 20px;
-  height: 20px;
-  color: var(--cw-accent);
+.cw-root button.cw-tab-btn.is-active {
+  background: var(--cw-accent) !important;
+  color: #ffffff !important;
 }
 
-/* Main scroll region */
+.cw-tab-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cw-tab-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Main scroll region — generous bottom inset for Android 3-button nav & Obsidian floating toolbar */
 .cw-main {
   flex: 1 1 auto;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 14px calc(24px + var(--cw-keyboard-inset, 0px));
+  padding: 12px 14px calc(120px + env(safe-area-inset-bottom) + var(--cw-keyboard-inset, 0px));
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
+  min-height: 0;
 }
 
-/* Bottom navigation (>= 44px thumb-friendly targets) */
-.cw-bottom-nav {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 6px 8px max(8px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--cw-border);
-  background: var(--cw-surface);
-  flex-shrink: 0;
-}
-
-.cw-nav-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  min-height: 48px;
-  border: none;
-  border-radius: var(--cw-radius-sm);
-  background: transparent;
-  color: var(--cw-muted);
-  cursor: pointer;
-  padding: 6px 4px;
-  font-size: 11px;
-  font-weight: 600;
-  box-shadow: none;
-}
-
-.cw-nav-btn.is-active {
-  color: var(--cw-accent);
-  background: color-mix(in srgb, var(--cw-accent) 12%, transparent);
-}
-
-.cw-nav-icon svg {
-  width: 19px;
-  height: 19px;
-}
-
-/* Generic buttons & touch targets */
-.cw-icon-btn {
+/* Generic buttons & touch targets (high specificity to override Obsidian Mobile theme defaults) */
+.cw-root button.cw-icon-btn,
+.cw-modal-bottom-sheet button.cw-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: var(--cw-touch);
   min-height: var(--cw-touch);
-  border-radius: var(--cw-radius-sm);
-  border: none;
-  background: transparent;
-  color: var(--cw-text);
+  width: var(--cw-touch);
+  height: var(--cw-touch);
+  padding: 0;
+  border-radius: var(--cw-radius-sm) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--cw-text) !important;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: none !important;
+  flex-shrink: 0;
 }
 
-.cw-icon-btn:active {
-  background: var(--cw-elevated);
+.cw-root button.cw-icon-btn:active,
+.cw-modal-bottom-sheet button.cw-icon-btn:active {
+  background: var(--cw-elevated) !important;
 }
 
-.cw-icon-danger {
-  color: var(--cw-danger);
+.cw-root button.cw-refresh-btn {
+  border-color: var(--cw-border) !important;
+  background: var(--cw-elevated) !important;
 }
 
-.cw-btn {
+.cw-root button.cw-icon-danger {
+  color: var(--cw-danger) !important;
+}
+
+.cw-root button.cw-btn,
+.cw-modal-bottom-sheet button.cw-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: var(--cw-touch);
+  height: auto;
   padding: 0 16px;
-  border-radius: var(--cw-radius-sm);
-  border: 1px solid transparent;
+  border-radius: var(--cw-radius-sm) !important;
+  border: 1px solid transparent !important;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 .cw-btn-block {
   flex: 1 1 auto;
 }
 
-.cw-btn-primary {
-  background: var(--cw-accent);
-  color: var(--cw-accent-text);
+.cw-root button.cw-btn-primary,
+.cw-modal-bottom-sheet button.cw-btn-primary {
+  background: var(--cw-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
 }
 
-.cw-btn-secondary {
-  background: var(--cw-elevated);
-  color: var(--cw-text);
-  border-color: var(--cw-border);
+.cw-root button.cw-btn-secondary,
+.cw-modal-bottom-sheet button.cw-btn-secondary {
+  background: var(--cw-elevated) !important;
+  color: var(--cw-text) !important;
+  border-color: var(--cw-border) !important;
 }
 
-.cw-btn-danger {
-  background: color-mix(in srgb, var(--cw-danger) 16%, transparent);
-  color: var(--cw-danger);
-  border-color: color-mix(in srgb, var(--cw-danger) 35%, transparent);
+.cw-root button.cw-btn-danger,
+.cw-modal-bottom-sheet button.cw-btn-danger {
+  background: color-mix(in srgb, var(--cw-danger) 18%, transparent) !important;
+  color: var(--cw-danger) !important;
+  border-color: color-mix(in srgb, var(--cw-danger) 40%, transparent) !important;
+}
+
+.cw-btn-icon {
+  display: inline-flex;
+  align-items: center;
 }
 
 .cw-btn-icon svg {
@@ -210,7 +225,7 @@
   background: var(--cw-surface);
   border: 1px solid var(--cw-border);
   border-radius: var(--cw-radius);
-  padding: 4px;
+  padding: 2px 4px;
 }
 
 .cw-month-label {
@@ -258,7 +273,7 @@
   width: 100%;
   height: 10px;
   border-radius: 999px;
-  background: var(--cw-elevated);
+  background: rgba(255, 255, 255, 0.1);
   overflow: hidden;
 }
 
@@ -412,22 +427,22 @@
   border-radius: var(--cw-radius-sm);
 }
 
-.cw-seg-btn {
+.cw-root button.cw-seg-btn {
   min-height: var(--cw-touch);
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--cw-muted);
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--cw-muted) !important;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
-.cw-seg-btn.is-active {
-  background: var(--cw-surface);
-  color: var(--cw-text);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+.cw-root button.cw-seg-btn.is-active {
+  background: var(--cw-surface) !important;
+  color: var(--cw-text) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
 }
 
 .cw-best-banner {

@@ -111,15 +111,30 @@ export class CartWiseView extends ItemView {
     const root = this.contentEl;
     root.empty();
 
-    // Top bar
-    const header = root.createDiv({ cls: "cw-topbar" });
-    const brand = header.createDiv({ cls: "cw-brand" });
-    const iconSpan = brand.createSpan({ cls: "cw-brand-icon" });
-    setIcon(iconSpan, "shopping-cart");
-    brand.createSpan({ text: "CartWise", cls: "cw-brand-title" });
+    // Compact top navigation bar (avoids duplicate Obsidian header title & Android bottom nav collision)
+    const topNav = root.createDiv({ cls: "cw-topnav" });
+    const tabsWrap = topNav.createDiv({ cls: "cw-tabs" });
+    const tabs: Array<{ id: ActiveTab; label: string; icon: string }> = [
+      { id: "budget", label: "Budget", icon: "wallet" },
+      { id: "compare", label: "Bandingkan", icon: "scale" },
+      { id: "products", label: "Produk", icon: "package" },
+    ];
+    for (const t of tabs) {
+      const btn = tabsWrap.createEl("button", {
+        cls: `cw-tab-btn${this.activeTab === t.id ? " is-active" : ""}`,
+        attr: { type: "button" },
+      });
+      const ic = btn.createSpan({ cls: "cw-tab-icon" });
+      setIcon(ic, t.icon);
+      btn.createSpan({ text: t.label, cls: "cw-tab-label" });
+      btn.addEventListener("click", () => {
+        this.activeTab = t.id;
+        this.render();
+      });
+    }
 
-    const refreshBtn = header.createEl("button", {
-      cls: "cw-icon-btn",
+    const refreshBtn = topNav.createEl("button", {
+      cls: "cw-icon-btn cw-refresh-btn",
       attr: { type: "button", "aria-label": "Muat ulang data" },
     });
     setIcon(refreshBtn, "refresh-cw");
@@ -130,7 +145,7 @@ export class CartWiseView extends ItemView {
       new Notice("Data CartWise dimuat ulang.");
     });
 
-    // Main scrollable content area
+    // Main scrollable content area with generous bottom safe-area for Obsidian floating toolbar
     const main = root.createDiv({ cls: "cw-main" });
     if (this.activeTab === "budget") {
       this.renderBudgetTab(main);
@@ -138,27 +153,6 @@ export class CartWiseView extends ItemView {
       this.renderCompareTab(main);
     } else {
       this.renderProductsTab(main);
-    }
-
-    // Bottom thumb-friendly navigation bar (>=44px targets + safe-area)
-    const nav = root.createDiv({ cls: "cw-bottom-nav" });
-    const tabs: Array<{ id: ActiveTab; label: string; icon: string }> = [
-      { id: "budget", label: "Budget", icon: "wallet" },
-      { id: "compare", label: "Bandingkan", icon: "scale" },
-      { id: "products", label: "Produk", icon: "package" },
-    ];
-    for (const t of tabs) {
-      const btn = nav.createEl("button", {
-        cls: `cw-nav-btn${this.activeTab === t.id ? " is-active" : ""}`,
-        attr: { type: "button" },
-      });
-      const ic = btn.createSpan({ cls: "cw-nav-icon" });
-      setIcon(ic, t.icon);
-      btn.createSpan({ text: t.label, cls: "cw-nav-label" });
-      btn.addEventListener("click", () => {
-        this.activeTab = t.id;
-        this.render();
-      });
     }
   }
 

@@ -1,7 +1,7 @@
 {
   "id": "cartwise",
   "name": "CartWise",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Workspace belanja hemat keluarga: budget bulanan & kalkulator pembanding harga per unit (g/ml/pcs) yang mobile-first dan offline-first.",
   "author": "zaydev-os",
